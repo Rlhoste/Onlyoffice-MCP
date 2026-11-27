@@ -35,7 +35,16 @@ JavaScript execution endpoint.
 - Inspect the open presentation and its slide structure.
 - Inspect individual drawings with their geometry and limited semantic data.
 - Add editable text boxes.
+- Add native styled shapes with solid fills, outlines, transparency, rotation,
+  padding, vertical alignment, and multi-paragraph text.
+- Control paragraph alignment, bullets, spacing, font family, size, color,
+  bold, and italics.
+- Reposition, resize, restyle, rotate, rename, or replace the text of an
+  inspected drawing with an exact-geometry safety check.
+- Set or clear a slide background.
+- Append speaker notes to a slide.
 - Replace text inside an existing shape.
+- Duplicate a slide at a chosen position.
 - Delete a slide.
 - Delete an inspected drawing with an exact geometry safety check.
 - Roll back the latest object added by the bridge.
@@ -51,6 +60,8 @@ Model Context Protocol and can be connected to other compatible clients.
 - The plugin exposes a fixed allowlist. It cannot execute arbitrary JavaScript.
 - Mutating MCP tools require `confirm: true`.
 - Commands are serialized and have a 10-second timeout.
+- Multiple MCP client processes share one authenticated loopback listener. The
+  first process owns the listener and later processes proxy through it.
 - Drawing deletion additionally checks the object's exact inspected geometry.
 
 The MCP client and every process running as the same operating-system user are
@@ -80,6 +91,9 @@ opencode mcp add onlyoffice-presentation --global -- node "$PWD/server.mjs"
 
 Restart ONLYOFFICE Desktop Editors after installing the plugin, then open a
 presentation. The MCP server itself is started by the MCP client.
+
+You can run multiple OpenCode instances at the same time. They automatically
+share the bridge on port `2021`; no manual process cleanup is required.
 
 ## Token rotation
 
